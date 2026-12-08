@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>刊登商品 - 二手市集</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="logo">二手市集</a>
+      <div style="flex:1"></div>
+      <nav class="nav-links" id="navLinks"></nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="form-card narrow" id="loginNotice" hidden>
+      <h1>請先登入</h1>
+      <p class="form-sub">登入後才能刊登商品。</p>
+      <button class="btn" id="goLoginBtn">前往登入</button>
+    </div>
+
+    <form class="form-card" id="sellForm" enctype="multipart/form-data" hidden>
+      <h1>刊登商品</h1>
+      <p class="form-sub">填好資料，送出後會得到可以分享的商品連結。</p>
+
+      <div class="field">
+        <span class="field-title">商品照片（1～5 張，每張 5MB 以內）</span>
+        <label class="dropzone" id="dropzone" for="images">
+          <span class="dz-icon">📷</span>
+          <span class="dz-title">點這裡選照片，或把照片拖進來</span>
+          <span class="dz-sub" id="dzCount">還沒選照片・最多 5 張・第一張會當封面</span>
+        </label>
+        <input type="file" id="images" name="images" class="visually-hidden" accept="image/jpeg,image/png,image/webp,image/gif" multiple>
+        <div class="preview" id="preview"></div>
+      </div>
+
+      <div class="field">
+        <label for="title">商品名稱</label>
+        <input type="text" id="title" name="title" maxlength="60" placeholder="例如：iPhone 13 128G" required>
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label for="category">分類</label>
+          <select id="category" name="category" required>
+            <option value="">請選擇</option>
+            <option>3C 電腦</option>
+            <option>書籍教材</option>
+            <option>生活家電</option>
+            <option>服飾包包</option>
+            <option>其他</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="condition">商品狀況</label>
+          <select id="condition" name="condition" required>
+            <option value="">請選擇</option>
+            <option>全新</option>
+            <option>9成新</option>
+            <option>8成新</option>
+            <option>7成新</option>
+            <option>6成新以下</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label for="price">價格（NT$）</label>
+          <input type="number" id="price" name="price" min="0" max="10000000" step="1" placeholder="1200" required>
+        </div>
+        <div class="field">
+          <label for="location">大致地點</label>
+          <input type="text" id="location" name="location" maxlength="30" placeholder="例如：台北市大安區" required>
+        </div>
+      </div>
+      <p class="hint" style="margin-top:-8px;margin-bottom:18px">為了安全，請只填縣市、區域或捷運站等大致位置，不要填完整住址。</p>
+
+      <div class="field">
+        <label for="description">商品描述（選填）</label>
+        <textarea id="description" name="description" maxlength="1000" placeholder="使用狀況、購買時間、有無配件、面交方式…"></textarea>
+      </div>
+
+      <p class="form-error" id="formError"></p>
+      <button type="submit" class="btn" id="submitBtn">刊登商品</button>
+    </form>
+  </main>
+
+  <footer>© 2026 二手市集 課堂作業</footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/backend-demo.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/sell.js"></script>
+</body>
+</html>

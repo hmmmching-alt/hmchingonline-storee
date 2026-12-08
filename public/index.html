@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>二手市集 - 首頁</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="logo">二手市集</a>
+      <form class="search" id="searchForm">
+        <input type="text" id="searchInput" placeholder="搜尋商品">
+        <button type="submit">搜尋</button>
+      </form>
+      <nav class="nav-links" id="navLinks"></nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="hero">
+      <h1>讓好物找到新主人</h1>
+      <p>校園二手交易，面交安心、價格實在。</p>
+      <a href="sell.html" class="btn">我要刊登</a>
+    </section>
+
+    <nav class="categories">
+      <a href="#" class="chip active" data-category="">全部</a>
+      <a href="#" class="chip" data-category="3C 電腦">3C 電腦</a>
+      <a href="#" class="chip" data-category="書籍教材">書籍教材</a>
+      <a href="#" class="chip" data-category="生活家電">生活家電</a>
+      <a href="#" class="chip" data-category="服飾包包">服飾包包</a>
+      <a href="#" class="chip" data-category="其他">其他</a>
+    </nav>
+
+    <form class="filter-card" id="filterForm">
+      <div class="filter-row">
+        <div class="filter-group">
+          <span class="filter-label">💰 價格</span>
+          <input type="number" id="minPrice" placeholder="最低" min="0">
+          <span class="muted">～</span>
+          <input type="number" id="maxPrice" placeholder="最高" min="0">
+        </div>
+        <div class="filter-group">
+          <span class="filter-label">📍 地區</span>
+          <input type="text" id="region" placeholder="例如 台北">
+        </div>
+        <div class="filter-group filter-actions">
+          <button type="submit" class="btn btn-small">套用</button>
+          <button type="button" class="btn btn-small btn-outline" id="resetBtn">清除</button>
+        </div>
+      </div>
+      <div class="filter-row">
+        <div class="filter-group">
+          <span class="filter-label">✨ 新舊程度</span>
+          <select id="condition">
+            <option value="">不限</option>
+            <option>全新</option>
+            <option>9成新</option>
+            <option>8成新</option>
+            <option>7成新</option>
+            <option>6成新以下</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <span class="filter-label">↕ 排序</span>
+          <select id="sort">
+            <option value="new">最新刊登</option>
+            <option value="priceAsc">價格低到高</option>
+            <option value="priceDesc">價格高到低</option>
+            <option value="popular">最多人收藏</option>
+          </select>
+        </div>
+      </div>
+    </form>
+
+    <h2 class="section-title">商品列表</h2>
+    <section class="product-list" id="productList"></section>
+  </main>
+
+  <footer>© 2026 二手市集 課堂作業</footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/backend-demo.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>
