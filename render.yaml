@@ -1,0 +1,20 @@
+# Render 部署設定（在 Render 選 New > Blueprint，指到你的 GitHub repo 就會用這份設定）
+services:
+  - type: web
+    name: secondhand-market
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: CLOUDINARY_URL
+        sync: false
